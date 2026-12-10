@@ -1,97 +1,147 @@
-# Sciqus AI/ML Assessment – Task 2
+Sciqus AI/ML Assessment – Task 1
 
-## Overview
+Industrial Machine Failure Prediction
 
-This project focuses on identifying and correcting issues in a machine learning classification task where the original model achieved misleadingly high accuracy.
+Overview
 
-The objective is to improve the reliability of model evaluation by identifying target leakage, addressing class imbalance, and using appropriate evaluation metrics.
+This project focuses on building a machine learning classification system to predict industrial machine failures using operational data.
 
-## Problem Identification
+The objective is to analyze machine-related features, identify patterns associated with failures, and train classification models to distinguish between normal and failure conditions.
 
-The original dataset contained two major issues:
+The dataset contains approximately 10,000 records with 10 columns.
 
-### 1. Target Leakage
+Dataset Description
 
-The `feature_4` column was an exact copy of the `target` variable. This allowed the model to access the target information directly during training, resulting in misleading performance.
+The dataset contains information related to industrial machine operations, including:
 
-**Solution:** Removed `feature_4` from the input features before training the model.
+Machine and product identifiers
 
-### 2. Class Imbalance
+Machine or product type
 
-The dataset contained approximately:
-- 98% negative samples
-- 2% positive samples
+Operational and process-related measurements
 
-Due to this imbalance, a model could achieve high accuracy simply by predicting the majority class.
+Failure-related information
 
-**Solution:** Used stratified train-test splitting and balanced class weights to address the class imbalance.
+Target variable indicating machine failure
 
-## Methodology
+The target variable represents two classes:
+
+0: No Failure
+
+1: Failure
+
+The dataset contains an imbalanced target distribution, with approximately:
+
+9,661 non-failure records
+
+339 failure records
+
+Methodology
 
 The following steps were performed:
 
-1. **Data Inspection:** Examined dataset structure, columns, missing values, duplicate records, and target distribution.
-2. **Leakage Detection:** Identified that `feature_4` was identical to the target variable.
-3. **Data Preparation:** Removed the leakage column from the feature set.
-4. **Data Splitting:** Applied an 80:20 stratified train-test split.
-5. **Baseline Model:** Implemented a Dummy Classifier to establish a baseline.
-6. **Model Training:** Trained a Random Forest Classifier using balanced class weights.
-7. **Model Evaluation:** Compared both models using multiple evaluation metrics.
-8. **Cross-Validation:** Applied 5-fold Stratified Cross-Validation to assess model performance consistency.
+1. Data Inspection
 
-## Models Used
+Loaded the dataset using Pandas.
 
-| Model | Purpose |
-|---|---|
-| Dummy Classifier | Establishes a baseline using the majority class |
-| Random Forest Classifier | Evaluates classification performance with balanced class weights |
+Examined dataset dimensions, column names, and data types.
 
-## Evaluation Metrics
+Checked for missing values and duplicate records.
 
-The models were evaluated using:
+Analyzed the target variable distribution.
 
-- **Accuracy:** Overall percentage of correct predictions.
-- **Precision:** Proportion of predicted positive samples that are actually positive.
-- **Recall:** Proportion of actual positive samples correctly identified.
-- **F1-Score:** Harmonic mean of precision and recall.
-- **Confusion Matrix:** Summarizes correct and incorrect predictions.
-- **Classification Report:** Provides class-wise performance metrics.
-- **Stratified Cross-Validation:** Evaluates consistency across multiple data splits.
+2. Exploratory Data Analysis
 
-## Key Findings
+Examined the distribution of machine failures.
 
-The remaining features (`feature_1`, `feature_2`, and `feature_3`) were randomly generated and have no intentional predictive relationship with the target variable.
+Analyzed categorical features such as machine type.
 
-Therefore, strong predictive performance should not be expected after removing the leakage feature.
+Studied relationships between numerical features.
 
-This demonstrates why a high accuracy score does not necessarily indicate a reliable machine learning model, particularly when the dataset is imbalanced.
+3. Data Preprocessing
 
-## Conclusion
+Separated independent features and the target variable.
 
-The original model produced misleadingly high accuracy because of target leakage and class imbalance.
+Excluded identifier columns that do not provide useful predictive information.
 
-These issues were addressed by removing the leakage feature, applying stratified data splitting, establishing a baseline model, and training a Random Forest classifier with balanced class weights.
+Removed Failure Type from the input features to prevent target leakage.
 
-The experiment highlights the importance of preventing data leakage, handling imbalanced datasets, and evaluating models using multiple performance metrics rather than relying only on accuracy.
+Identified categorical and numerical features.
 
-## Technologies Used
+Applied One-Hot Encoding to categorical variables.
 
-- Python
-- NumPy
-- Pandas
-- Scikit-learn
-- Jupyter Notebook
+Applied Standard Scaling for numerical features where required.
 
-## Project Structure
+4. Model Training
 
-```text
-Sciqus_Task/AI_ML_Task1
+Two classification algorithms were implemented:
+
+Model
+
+Description
+
+Logistic Regression
+
+A baseline classification algorithm
+
+Random Forest Classifier
+
+An ensemble learning algorithm using multiple decision trees
+
+Class weights were used to help address the imbalanced target distribution.
+
+5. Model Evaluation
+
+Both models were evaluated using the following metrics:
+
+Accuracy: Measures the overall correctness of predictions.
+
+Precision: Measures how many predicted failures were actually failures.
+
+Recall: Measures how many actual failures were correctly identified.
+
+F1-Score: Balances precision and recall.
+
+Confusion Matrix: Summarizes correct and incorrect predictions.
+
+Special attention was given to the recall and F1-score of the failure class because identifying actual machine failures is important.
+
+Technologies Used
+
+Python
+
+NumPy
+
+Pandas
+
+Matplotlib
+
+Seaborn
+
+Scikit-learn
+
+Jupyter Notebook
+
+Project Structure
+
+Sciqus_Task/AI_ML_Task1/
 │
-├── AI_ML_Task.ipynb
+├── Dataset(1).csv
+├── AI_ML_Task1.ipynb
 └── README.md
-```
 
----
+Conclusion
 
-**Task:** AI/ML Technical Assessment – Task 2  
-**Focus:** Data Leakage Detection, Class Imbalance, Classification, and Model Evaluation
+This project demonstrates the application of machine learning techniques to industrial machine failure prediction.
+
+Logistic Regression and Random Forest were implemented and evaluated using multiple classification metrics.
+
+Since the dataset contains significantly fewer failure records than non-failure records, accuracy alone is not sufficient to evaluate model performance.
+
+Precision, recall, and F1-score provide additional insights into the model's ability to identify machine failures.
+
+The project highlights the importance of data preprocessing, handling class imbalance, selecting appropriate classification algorithms, and evaluating models using multiple performance metrics.
+
+Task: AI/ML Technical Assessment – Task 1
+Domain: Industrial Machine Failure Prediction
+Focus: Data Analysis, Data Preprocessing, Classification, and Model Evaluation
